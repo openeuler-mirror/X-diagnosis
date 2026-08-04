@@ -66,7 +66,7 @@ select module:
 
 - ARP / Connection tracking table full
 
-- NMP / Stat service anomaly
+- SNMP / Stat service anomaly
 
 - NIC anomalies: High pause frames, TX timeout, drops, or errors
 
@@ -150,7 +150,7 @@ Additional offsets can be specified directly or calculated with `sizeof`:
 
 #### Parameter Description
 
-`sysinspect \[-i interval\] \[-r rotate\] \[-d dest\] \[-z gzip\] \[-s size\] \[-c cpu_thresh\] \[-m mem_thresh\] \[-o\]`
+`sysinspect [-i interval] [-r rotate] [-d dest] [-z gzip] [-s size] [-c cpu_thresh] [-m mem_thresh] [-o]`
 
 - `-i interval`: log collection interval in seconds.
 - `-r rotate`: number of log files to retain.
@@ -313,7 +313,7 @@ Specifies the name of the NIC to be monitored. There is no default value. The na
 
 #### `[rx/tx]`
 
-(Required) Queue direction`: tx` for transmit or `rx` for receive.
+(Required) Queue direction: `tx` for transmit or `rx` for receive.
 
 #### `-i,--interval`
 
