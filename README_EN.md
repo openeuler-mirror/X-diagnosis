@@ -1,5 +1,7 @@
 # x-diagnosis
 
+English | [简体中文](./README.md)
+
 ## Overview
 
 X-diagnosis is a comprehensive operation and maintenance (O&M) toolkit built on years of production experience by the EulerOS maintenance team. The main functions of X-diagnosis include the fault locating, system inspection, and ftrace enhancement.

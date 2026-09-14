@@ -1,5 +1,7 @@
 # x-diagnosis
 
+简体中文 | [English](./README_EN.md)
+
 ## 概述
 X-diagnosis基于EulerOS维护团队多年运维经验，通过对案例的总结/分析形成的系统运维套件，
 主要功能包含问题定位工具集、系统巡检、ftrace增强等功能。
