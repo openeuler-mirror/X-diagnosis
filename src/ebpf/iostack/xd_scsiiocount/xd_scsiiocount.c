@@ -146,7 +146,7 @@ const char argp_program_doc[] =
 	"EXAMPLES:\n"
 	"    xd_scsiiocount               	# report all scsi device I/O scsi cmnd count\n"
 	"    xd_scsiiocount -i 10         	# print 10 second summaries\n"
-	"    xd_scsiiocount -d sdb     	# Trace sdc only\n"
+	"    xd_scsiiocount -d sdb     	# Trace sdb only\n"
 	"    xd_scsiiocount -t 5           # report times\n";
 
 static const struct argp_option opts[] = {

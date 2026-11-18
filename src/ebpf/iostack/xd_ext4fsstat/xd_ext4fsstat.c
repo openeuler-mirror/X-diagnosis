@@ -157,7 +157,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 	case 't':
 		env.times = strtol(arg, NULL, 10);
 		if (errno || env.times < 1) {
-			fprintf(stderr, "invalid topN\n");
+			fprintf(stderr, "invalid times\n");
 			argp_usage(state);
 		}
 		break;
