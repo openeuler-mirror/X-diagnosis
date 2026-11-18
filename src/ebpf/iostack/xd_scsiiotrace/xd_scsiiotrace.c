@@ -381,7 +381,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		if (!env.disk)
 			break;
 		if (strlen(arg) + 1 > SDEV_NAME_LEN) {
-			fprintf(stderr, "invaild disk name: too long\n");
+			fprintf(stderr, "invalid disk name: too long\n");
 			argp_usage(state);
 		}
 		sscanf(env.disk, "%d:%d:%d:%d", &env.sdev.host,

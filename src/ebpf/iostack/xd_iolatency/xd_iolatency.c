@@ -121,7 +121,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 			break;
 		len = strlen(env.disk);
 		if (len + 1 > MAX_NAME_LEN) {
-			fprintf(stderr, "invaild disk name: too long\n");
+			fprintf(stderr, "invalid disk name: too long\n");
 			argp_usage(state);
 		}
 		env.filter_dev = true;
