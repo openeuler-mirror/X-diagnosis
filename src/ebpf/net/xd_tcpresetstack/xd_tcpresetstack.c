@@ -27,8 +27,8 @@
 #define MAX_SYMS 300000
 
 struct ksym {
-		long addr;
-		char *name;
+	long addr;
+	char *name;
 };
 
 static unsigned int running = 1;
@@ -47,63 +47,63 @@ static const struct option long_opts[] = {
 
 static int ksym_cmp(const void *p1, const void *p2)
 {
-		return ((struct ksym *)p1)->addr - ((struct ksym *)p2)->addr;
+	return ((struct ksym *)p1)->addr - ((struct ksym *)p2)->addr;
 }
 
 static int load_kallsyms(void)
 {
-		FILE *f = fopen("/proc/kallsyms", "r");
-		char func[256], buf[256];
-		char symbol;
-		void *addr;
-		int i = 0;
+	FILE *f = fopen("/proc/kallsyms", "r");
+	char func[256], buf[256];
+	char symbol;
+	void *addr;
+	int i = 0;
 
-		if (!f)
-				return -ENOENT;
+	if (!f)
+		return -ENOENT;
 
-		while (!feof(f)) {
-				if (!fgets(buf, sizeof(buf), f))
-						break;
-				if (sscanf(buf, "%p %c %s", &addr, &symbol, func) != 3)
-						break;
-				if (!addr)
-						continue;
-				syms[i].addr = (long) addr;
-				syms[i].name = strdup(func);
-				i++;
-		}
-		fclose(f);
-		sym_cnt = i;
-		qsort(syms, sym_cnt, sizeof(struct ksym), ksym_cmp);
-		return 0;
+	while (!feof(f)) {
+		if (!fgets(buf, sizeof(buf), f))
+			break;
+		if (sscanf(buf, "%p %c %s", &addr, &symbol, func) != 3)
+			break;
+		if (!addr)
+			continue;
+		syms[i].addr = (long) addr;
+		syms[i].name = strdup(func);
+		i++;
+	}
+	fclose(f);
+	sym_cnt = i;
+	qsort(syms, sym_cnt, sizeof(struct ksym), ksym_cmp);
+	return 0;
 }
 
 static struct ksym *ksym_search(long key)
 {
-		int start = 0, end = sym_cnt;
+	int start = 0, end = sym_cnt;
 
-		/* kallsyms not loaded. return NULL */
-		if (sym_cnt <= 0)
-				return NULL;
+	/* kallsyms not loaded. return NULL */
+	if (sym_cnt <= 0)
+		return NULL;
 
-		while (start < end) {
-				size_t mid = start + (end - start) / 2;
+	while (start < end) {
+		size_t mid = start + (end - start) / 2;
 
-				if ((int)key < (int)(syms[mid].addr))
-						end = mid;
-				else if ((int)key > (int)(syms[mid].addr))
-						start = mid + 1;
-				else
-						return &syms[mid];
-		}
-		
-		if (start >= 1 && syms[start - 1].addr < key &&
-			key < syms[start].addr)
-				/* valid ksym */
-				return &syms[start - 1];
+		if ((int)key < (int)(syms[mid].addr))
+			end = mid;
+		else if ((int)key > (int)(syms[mid].addr))
+			start = mid + 1;
+		else
+			return &syms[mid];
+	}
 
-		/* out of range. return _stext */
-		return &syms[0];
+	if (start >= 1 && syms[start - 1].addr < key &&
+		key < syms[start].addr)
+		/* valid ksym */
+		return &syms[start - 1];
+
+	/* out of range. return _stext */
+	return &syms[0];
 }
 
 static void usage(char *cmd)
