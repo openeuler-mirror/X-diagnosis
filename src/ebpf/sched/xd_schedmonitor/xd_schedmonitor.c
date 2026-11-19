@@ -103,7 +103,7 @@ static int do_monitor()
 	int ret;
 
 	while(running){
-		ret = perf_buffer__poll(event_pb, 100000);/* timeout 100ms*/
+		ret = perf_buffer__poll(event_pb, 100); /* timeout 100ms*/
 		if(ret < 0 && ret!= -EINTR){
 			printf("Polling runinfo perfbuffer failed:%d\n", ret);
 			return ret;
