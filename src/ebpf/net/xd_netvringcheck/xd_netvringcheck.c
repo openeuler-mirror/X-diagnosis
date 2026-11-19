@@ -160,7 +160,7 @@ int main(int argc, char **argv)
 	else if(strcmp(argv[2], "tx") == 0)
 		map_fd = bpf_map__fd(skel->maps.vring_map_tx);
 	else{
-		fprintf(stderr, "Invalid argument, neet rx/tx\n");
+		fprintf(stderr, "Invalid argument, need rx/tx\n");
 		usage(argv[0]);
 		ret = -1;
 		goto cleanup;
