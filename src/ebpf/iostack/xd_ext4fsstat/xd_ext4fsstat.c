@@ -445,6 +445,7 @@ static int get_mntpoint_dev(char *mntname, unsigned int *dev)
 	char devicename[BUFFER_LEN];
 	char buffer[BUFFER_LEN];
 	char *ptr;
+	ssize_t len;
 	unsigned int devt = 0;
 
 	file = setmntent(filename, "r");
@@ -454,16 +455,21 @@ static int get_mntpoint_dev(char *mntname, unsigned int *dev)
 		if(strstr(mntent->mnt_type, ftype)) {
 			if (strcmp(mntent->mnt_dir, mntname))
 				continue;
-			strcpy(devicename, mntent->mnt_fsname);
-			if (readlink(devicename, buffer, BUFFER_LEN) != -1) {
+			snprintf(devicename, sizeof(devicename), "%s",
+				 mntent->mnt_fsname);
+			len = readlink(devicename, buffer, sizeof(buffer) - 1);
+			if (len != -1) {
+				buffer[len] = '\0';
 				ptr = strrchr(buffer, '/');
 			} else {
 				ptr = strrchr(devicename, '/');
 				errno = 0;
 			}
+			if (!ptr)
+				continue;
 			ptr++;
 			devt = get_block_devt(ptr);
-			break;	
+			break;
 		}
 	}
 
