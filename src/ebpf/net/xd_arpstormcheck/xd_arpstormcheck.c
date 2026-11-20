@@ -131,18 +131,34 @@ int main(int argc, char **argv)
 {
 	int ch;
 	int ret = 0;
+	int val;
 	struct xd_arpstormcheck_bpf_c *skel;
 
 	while ((ch = getopt_long(argc, argv, "hc:f:i:", long_opts, NULL)) != -1) {
 		switch (ch) {
 		case 'c':
-			check_count = atoi(optarg);
+			val = atoi(optarg);
+			if (val < 1) {
+				printf("invalid argument: check count\n");
+				return -1;
+			}
+			check_count = val;
 			break;
 		case 'i':
-			interval_time = atoi(optarg);
+			val = atoi(optarg);
+			if (val < 1) {
+				printf("invalid argument: interval time\n");
+				return -1;
+			}
+			interval_time = val;
 			break;
 		case 'f':
-			filter_freq = atoi(optarg);
+			val = atoi(optarg);
+			if (val < 1) {
+				printf("invalid argument: filter freq\n");
+				return -1;
+			}
+			filter_freq = val;
 			break;
 		case 'h':
 			usage(argv[0]);
