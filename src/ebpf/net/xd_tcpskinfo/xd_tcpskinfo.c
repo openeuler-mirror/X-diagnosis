@@ -301,8 +301,10 @@ static int nl_msg_parse(char *buf, int status)
 		char dest_ip[64];
 		memset(src_ip, 0, sizeof(src_ip));
 		memset(dest_ip, 0, sizeof(dest_ip));
-		inet_ntop(pkg->idiag_family, pkg->id.idiag_src, src_ip, sizeof(src_ip));
-		inet_ntop(pkg->idiag_family, pkg->id.idiag_dst, dest_ip, sizeof(dest_ip));
+		if (!inet_ntop(pkg->idiag_family, pkg->id.idiag_src, src_ip, sizeof(src_ip)))
+			snprintf(src_ip, sizeof(src_ip), "N/A");
+		if (!inet_ntop(pkg->idiag_family, pkg->id.idiag_dst, dest_ip, sizeof(dest_ip)))
+			snprintf(dest_ip, sizeof(dest_ip), "N/A");
 
 		if(is_addr_filter){
 			if(memcmp(pkg->id.idiag_src, filter_addr, sizeof(filter_addr))
