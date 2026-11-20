@@ -121,6 +121,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		argp_state_help(state, stderr, ARGP_HELP_STD_HELP);
 		break;
 	case 'i':
+		errno = 0;
 		env.interval = strtol(arg, NULL, 10);
 		if (errno || env.interval < 1) {
 			fprintf(stderr, "invalid internal");
@@ -146,6 +147,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		env.clear = true;
 		break;
 	case 'T':
+		errno = 0;
 		env.top = strtol(arg, NULL, 10);
 		if (errno || env.top  < 0 || env.top > MAX_EXT4_FILES) {
 			fprintf(stderr, "invalid topN\n");
@@ -155,6 +157,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		env.showtop = true;
 		break;
 	case 't':
+		errno = 0;
 		env.times = strtol(arg, NULL, 10);
 		if (errno || env.times < 1) {
 			fprintf(stderr, "invalid topN\n");
@@ -162,6 +165,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		}
 		break;
 	case 'p':
+		errno = 0;
 		env.pid = strtol(arg, NULL, 10);
 		if (errno) {
 			fprintf(stderr, "invalid pid\n");
