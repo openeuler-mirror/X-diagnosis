@@ -569,6 +569,7 @@ static int ext4fsstat_attach_write(struct xd_ext4fsstat_bpf_c *skel)
 static int xd_ext4fstat_progs_attach(struct xd_ext4fsstat_bpf_c *skel)
 {
 	int err = 0;
+	int ret = 0;
 
 	if (env.filter_opcode) {
 		err = (env.opcode == FILE_READ)
@@ -576,7 +577,9 @@ static int xd_ext4fstat_progs_attach(struct xd_ext4fsstat_bpf_c *skel)
 		      : ext4fsstat_attach_write(skel);
 	} else {
 		err = ext4fsstat_attach_read(skel);
-		err = ext4fsstat_attach_write(skel);	
+		ret = ext4fsstat_attach_write(skel);
+		if (!err)
+			err = ret;
 	}
 
 	return err;
