@@ -123,7 +123,7 @@ static void print_kern_stack(unsigned long *stack)
 			continue;
 		printf("%lx ", stack[i]);
 		sym = ksym_search(stack[i]);
-		printf("%s\n", sym->name);
+		printf("%s\n", sym && sym->name ? sym->name : "?");
 	}
 	printf("  ------ KERNEL STACK END ------ \n\n");
 }
