@@ -286,6 +286,8 @@ static int get_pidstat(int fd)
 		err = bpf_map_get_next_key(fd, prev_key, &key);
 		if (err)
 			break;
+		if (rows >= MAX_FILE_LIMIT)
+			break;
 		err = bpf_map_lookup_elem(fd, &key, &pid[rows++].pidstat);
 		if (err)
 			break;
@@ -304,16 +306,19 @@ static void get_filestat(int fd, int *rows)
 		return;
 
 	while (running) {
+		if (i >= MAX_FILE_LIMIT)
+			break;
 		if (env.viewpid) {
+			if (i >= *rows)
+				break;
 			key.dev = pid[i].pidstat.dev;
 			key.ino = pid[i].pidstat.ino;
 			pid[i].filestat_index = -1;
-			if (i >= *rows)
-				err = 1;
-		} else
+		} else {
 			err = bpf_map_get_next_key(fd, prev_key, &key);
-		if (err)
-			break;
+			if (err)
+				break;
+		}
 		err = bpf_map_lookup_elem(fd, &key, &filestat[i]);
 		if (err < 0)
 			break;
