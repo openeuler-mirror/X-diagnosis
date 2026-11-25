@@ -639,18 +639,18 @@ int main(int argc, char **argv)
 
 	err = xd_ext4fsstat_bpf_c__load(skel);
 	if (err) {
-		fprintf(stderr, "Failed to load BPF skeltion\n");
+		fprintf(stderr, "Failed to load BPF skeleton\n");
 		goto cleanup;
 	}
 
 	set_filter(skel);
 	err = xd_ext4fstat_progs_attach(skel);
 	if (err) {
-		fprintf(stderr, "Failed to attch BPF skeleton\n");
+		fprintf(stderr, "Failed to attach BPF skeleton\n");
 		goto cleanup;
 	}
 
-	printf("Tracing filesystem read/write stat ... Hit Ctrl-C to end.\n\n");;
+	printf("Tracing filesystem read/write stat ... Hit Ctrl-C to end.\n\n");
 
 	/* poll */
 	poll_process_ext4fstat(skel);
