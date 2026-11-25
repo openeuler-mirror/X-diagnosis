@@ -22,8 +22,8 @@ class LogCheck(object):
                               'use default 90')
 
     def do_action(self):
-        f = open("/proc/stat", 'r')
-        lines = f.readlines()
+        with open("/proc/stat", 'r') as f:
+            lines = f.readlines()
 
         pattern = re.compile(r'cpu\d+')
         cpus = []
@@ -42,6 +42,9 @@ class LogCheck(object):
                     self.cpu_stat[cpu][i - 1] = tmpv
             total = sum(cpu_values)
             if total == 0:
+                continue
+
+            if len(cpu_values) < 4:
                 continue
 
             if cpu not in self.cpu_rate:
@@ -76,4 +79,3 @@ class LogCheck(object):
                             in range(len(cpu_values))]
                        ))
                 )
-        f.close()
