@@ -344,7 +344,7 @@ static void poll_process_sdev_io(struct xd_scsiiocount_bpf_c *skel,
 		display_result(disk);
 
 		if (--env.times == 0)
-                        break;
+			break;
 	}
 }
 
