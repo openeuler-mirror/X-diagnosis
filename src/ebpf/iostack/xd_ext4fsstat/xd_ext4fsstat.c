@@ -429,10 +429,13 @@ static int get_block_devt(char *name)
 		if (sscanf(line, " %d %d %d %[^\n ] ", &major, &minor,
 		    &size, ptname) != 4)
 			continue;
-		if (strcmp(ptname, name) == 0)
+		if (strcmp(ptname, name) == 0) {
+			fclose(fp);
 			return (major << 20) + minor;
+		}
 	}
 	
+	fclose(fp);
 	return 0;
 }
 
