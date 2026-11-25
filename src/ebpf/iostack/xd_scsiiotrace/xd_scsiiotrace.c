@@ -510,11 +510,11 @@ static void set_filter_rule(struct xd_scsiiotrace_bpf_c *skel, struct env *env)
 	if (env->filter_result)
 		filter_value.flag |= FILTER_RESULT;
 
-	if (filter_value.flag && filter_fd > 0) {
+	if (filter_value.flag && filter_fd >= 0) {
 		bpf_map_update_elem(filter_fd, &enable, &filter_value, 0);
 	}
 
-	if (env->disk && sdev_fd > 0) {
+	if (env->disk && sdev_fd >= 0) {
 		bpf_map_update_elem(sdev_fd, &enable, &env->sdev, 0);
 	}
 

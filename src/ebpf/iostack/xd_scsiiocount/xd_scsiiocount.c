@@ -261,7 +261,7 @@ static void set_filter_disk(struct xd_scsiiocount_bpf_c *skel,
 	unsigned int enable = 1;
 	int fd = bpf_map__fd(skel->maps.filter_sdev_map);
 
-	if (env.disk && fd > 0) {
+	if (env.disk && fd >= 0) {
 		disk->filter = 1;
 		get_disk_hctl(disk, env.disk, &env.sdev);
 		bpf_map_update_elem(fd, &enable, &env.sdev, BPF_ANY);
