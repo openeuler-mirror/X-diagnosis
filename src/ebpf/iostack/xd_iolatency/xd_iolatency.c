@@ -382,6 +382,8 @@ static void print_issue_stat(struct iolatency_ctx *ctx)
 	char *type = env.ms ? "ms" : "us";
 
 	while (bpf_map_get_next_key(fd, &key, &next_key) != -1) {
+		if (count >= MAX_DEVICES_LIMIT)
+			break;
 		err = bpf_map_lookup_elem(fd, &next_key, &issue_stat[count]);
 		if (err < 0)
 			return;
@@ -448,6 +450,8 @@ static void print_stat(struct iolatency_ctx *ctx)
 	int i, err;
 
 	while (bpf_map_get_next_key(fd, &key, &next_key) != -1) {
+		if (count >= MAX_DEVICES_LIMIT)
+			break;
 		err = bpf_map_lookup_elem(fd, &next_key, &io_stat[count]);
 		if (err < 0)
 			return;
