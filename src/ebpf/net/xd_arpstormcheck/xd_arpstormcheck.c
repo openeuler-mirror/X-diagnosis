@@ -83,8 +83,10 @@ static void xarp_check_show(void)
 			char tip[64];
 			memset(sip, 0, sizeof(sip));
 			memset(tip, 0, sizeof(tip));
-			inet_ntop(next_key.family, next_key.sip, sip, sizeof(sip));
-			inet_ntop(next_key.family, next_key.tip, tip, sizeof(tip));
+			if (!inet_ntop(next_key.family, next_key.sip, sip, sizeof(sip)))
+				snprintf(sip, sizeof(sip), "N/A");
+			if (!inet_ntop(next_key.family, next_key.tip, tip, sizeof(tip)))
+				snprintf(tip, sizeof(tip), "N/A");
 			printf("SIP:%s  TIP:%s	Freq:  %d times per SEC\n", \
 							sip, tip, value);
 		}

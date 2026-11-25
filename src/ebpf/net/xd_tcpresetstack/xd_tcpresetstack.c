@@ -134,8 +134,10 @@ static void print_info(struct event_tcpreststack *event)
 	char dst_ip[64];
 	memset(src_ip, 0, sizeof(src_ip));
 	memset(dst_ip, 0, sizeof(dst_ip));
-	inet_ntop(event->family, event->saddr, src_ip, sizeof(src_ip));
-	inet_ntop(event->family, event->daddr, dst_ip, sizeof(dst_ip));
+	if (!inet_ntop(event->family, event->saddr, src_ip, sizeof(src_ip)))
+		snprintf(src_ip, sizeof(src_ip), "N/A");
+	if (!inet_ntop(event->family, event->daddr, dst_ip, sizeof(dst_ip)))
+		snprintf(dst_ip, sizeof(dst_ip), "N/A");
 	printf(" ============== pid: %d, comm:%s ============\n",
 			event->pid, event->comm);
 	printf(" -- %s:%u	%s:%u --\n", 

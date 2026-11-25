@@ -141,13 +141,16 @@ static void event_handler(void *ctx, int cpu, void *data, unsigned int data_sz)
 	stage = event->stage;
 
 	if (event->icmp_type == ICMP_ACTIVE) {
-		inet_ntop(filter.family, filter.hostaddr, dip, sizeof(dip));
-		inet_ntop(filter.family, event->saddr, sip, sizeof(sip));
+		if (!inet_ntop(filter.family, filter.hostaddr, dip, sizeof(dip)))
+			snprintf(dip, sizeof(dip), "N/A");
+		if (!inet_ntop(filter.family, event->saddr, sip, sizeof(sip)))
+			snprintf(sip, sizeof(sip), "N/A");
 		printf("active ping: [%s->%s] cpu[%d] queue[%d] icmp_seq=%u %s\n",
 		       sip, dip, event->cpuid, event->queue, event->icmp_seq,
 		       trace_result[protocol][stage]);
 	} else if (event->icmp_type == ICMP_PASSIVE) {
-		inet_ntop(filter.family, filter.hostaddr, dip, sizeof(dip));
+		if (!inet_ntop(filter.family, filter.hostaddr, dip, sizeof(dip)))
+			snprintf(dip, sizeof(dip), "N/A");
 		printf("passive ping: [%s->%s] cpu[%d] queue[%d] icmp_seq=%u time=%lu us %s\n",
 		       sip, dip, event->cpuid, event->queue, event->icmp_seq,
 		       event->ts, trace_result[protocol][stage]);
@@ -196,7 +199,8 @@ int main(int argc, char **argv)
 			return -1;
 		}
 	}
-	inet_ntop(filter.family, filter.hostaddr, hostaddr, sizeof(hostaddr));
+	if (!inet_ntop(filter.family, filter.hostaddr, hostaddr, sizeof(hostaddr)))
+		snprintf(hostaddr, sizeof(hostaddr), "N/A");
 	printf("trace ip:%s\n", hostaddr);
 
 	memlock_rlimit();
