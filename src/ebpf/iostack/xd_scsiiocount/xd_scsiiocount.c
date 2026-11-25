@@ -335,8 +335,8 @@ static void poll_process_sdev_io(struct xd_scsiiocount_bpf_c *skel,
 	while(running) {
 		memset(&key, 0, sizeof(key));	
 		while (bpf_map_get_next_key(fd, &key, &next_key) == 0) {
-			bpf_map_lookup_elem(fd, &next_key, &value);
-			update_disk_opcode_count(&next_key, value, disk);
+			if (bpf_map_lookup_elem(fd, &next_key, &value) == 0)
+				update_disk_opcode_count(&next_key, value, disk);
 			key = next_key;
 		}
 
