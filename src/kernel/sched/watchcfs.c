@@ -51,11 +51,13 @@ static unsigned long get_timestamp(void)
 
 static void set_sample_period(void)
 {
+	u64 interval = sample_interval ? sample_interval : 1;
+
 	/*
 	 * convert watchcfs_thresh from seconds to ns
 	 * the divide by sample_interval is to give hrtimer several chances to increment
 	 */
-	sample_period = watchcfs_thresh * ((u64)NSEC_PER_SEC / sample_interval);
+	sample_period = watchcfs_thresh * ((u64)NSEC_PER_SEC / interval);
 }
 
 static void __touch_watchcfs(void)
@@ -267,6 +269,11 @@ static int __init starve_detector_init(void)
 {
 	if (!(watchcfs_enabled && watchcfs_thresh))
 		return 0;
+
+	if (!sample_interval) {
+		pr_warn("sample_interval is 0, reset to 1\n");
+		sample_interval = 1;
+	}
 
 	set_sample_period();
 	#if KERNEL_VERSION(5, 18, 0) <= LINUX_VERSION_CODE
