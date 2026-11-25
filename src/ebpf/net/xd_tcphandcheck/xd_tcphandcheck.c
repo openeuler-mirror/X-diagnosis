@@ -237,7 +237,7 @@ int main(int argc, char **argv)
 	signal(SIGINT, func_sig_handler);
 	signal(SIGTERM, func_sig_handler);
 	while(running){
-		ret = perf_buffer__poll(pb, 100000); /* timeout 100ms*/
+		ret = perf_buffer__poll(pb, 100); /* timeout 100ms*/
 		if(ret < 0 && ret != -EINTR){
 			fprintf(stderr, "Polling perf buffer error:%d\n", ret);
 			goto cleanup;
