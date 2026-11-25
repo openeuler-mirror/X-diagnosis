@@ -92,7 +92,7 @@ const char argp_program_doc[] =
 	"\n"
 	"EXAMPLES:\n"
 	"    xd_iolatency               # trace device I/O latency\n"
-	"    xd_iolatency -d sdb     	# trace sdc only\n"
+	"    xd_iolatency -d sdb     	# trace sdb only\n"
 	"    xd_iolatency -i D2C     	# trace D2C issue only\n"
 	"    xd_iolatency -t 10         # trace 10 second (default 5s)\n";
 
