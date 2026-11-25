@@ -176,6 +176,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		}
 		break;
 	case 'i':
+		errno = 0;
 		env.interval = strtol(arg, NULL, 10);
 		if (errno || env.interval < 1) {
 			fprintf(stderr, "invalid internal\n");
@@ -183,6 +184,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		}		
 		break;
 	case 't':
+		errno = 0;
 		env.times = strtol(arg, NULL, 10);
 		if (errno || env.times < 1) {
 			fprintf(stderr, "invalid times\n");

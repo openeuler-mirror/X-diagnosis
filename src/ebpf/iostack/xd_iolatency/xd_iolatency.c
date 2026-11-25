@@ -146,6 +146,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		argp_usage(state);
 		break;
 	case 't':
+		errno = 0;
 		env.time = strtol(arg, NULL, 10);
 		if (errno || env.time < 1) {
 			fprintf(stderr, "invalid time\n");
@@ -153,6 +154,7 @@ static error_t parse_arg(int key, char *arg, struct argp_state *state)
 		}
 		break;	
 	case 'T':
+		errno = 0;
 		env.times = strtol(arg, NULL, 10);
 		if (errno || env.times < 1) {
 			fprintf(stderr, "invalid times\n");
