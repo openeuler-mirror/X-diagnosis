@@ -190,6 +190,10 @@ int main(int argc, char **argv)
 		switch (ch) {
 		case 'd':
 			stack_depth = atoi(optarg);
+			if (stack_depth < 1 || stack_depth > XDIAG_KERN_STACK_DEPTH) {
+				printf("invalid argument: stack depth (1-%d)\n", XDIAG_KERN_STACK_DEPTH);
+				return -1;
+			}
 			break;
 		case 'h':
 			usage(argv[0]);
