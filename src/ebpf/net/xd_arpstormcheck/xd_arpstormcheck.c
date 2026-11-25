@@ -44,7 +44,7 @@ static void usage(char *cmd)
 	printf("Usage: %s [ OPTIONS ]\n"
 			"   -h,--help		   this message\n"
 			"   -i,--interval	   The interval time of the probe/s\n"
-			"   -c,--count		  check count, default 1\n"
+			"   -c,--count		  check count, default unlimited\n"
 			"   -f,--freq		   filter freq, $$ times per second\n", cmd);
 }
 
