@@ -238,13 +238,13 @@ int main(int argc, char **argv)
 	if (libbpf_get_error(pb)) {
 		fprintf(stderr, "Failed to create perf buffer\n");
 		ret =  -1;
-		goto cleanup_fd;
+		goto cleanup;
 	}
 
 	if (load_kallsyms()) {
 		printf("failed to process /proc/kallsyms\n");
 		ret =  -1;
-		goto cleanup_fd;
+		goto cleanup;
 	}
 
 	signal(SIGINT, rst_sig_handler);
@@ -253,12 +253,10 @@ int main(int argc, char **argv)
 		ret = perf_buffer__poll(pb, 100000); /* timeout 100ms*/
 		if(ret < 0 && ret != -EINTR){
 			fprintf(stderr, "Polling perf buffer error:%d\n", ret);
-			goto cleanup_fd;
+			goto cleanup;
 		}
 	}
 
-cleanup_fd:
-	close(stack_mapfd);
 cleanup:
 	xd_tcpresetstack_bpf_c__destroy(skel);
 	return ret;

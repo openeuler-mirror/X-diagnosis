@@ -116,7 +116,6 @@ int main(int argc, char **argv)
 	sleep(interval_time);
     } 
 
-    close(map_fd);
 cleanup:
     xd_skblen_check_bpf_c__destroy(skel);
     return ret;

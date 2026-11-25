@@ -304,10 +304,6 @@ int main(int argc, char **argv)
 	ret = do_monitor();
 
 cleanup:
-	if(kstackfd > 0)
-		close(kstackfd);
-	if(args_mapfd > 0)
-		close(args_mapfd);
 	xd_schedmonitor_bpf_c__destroy(skel);
 	return ret;
 }
